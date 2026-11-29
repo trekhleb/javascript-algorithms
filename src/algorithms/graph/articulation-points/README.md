@@ -10,11 +10,11 @@ designing reliable networks.
 For a disconnected undirected graph, an articulation point is a 
 vertex removing which increases number of connected components.
 
-![Articulation Points](https://www.geeksforgeeks.org/wp-content/uploads/ArticulationPoints.png)
+![Articulation Points](https://media.geeksforgeeks.org/wp-content/cdn-uploads/ArticulationPoints.png)
 
-![Articulation Points](https://www.geeksforgeeks.org/wp-content/uploads/ArticulationPoints1.png)
+![Articulation Points](https://media.geeksforgeeks.org/wp-content/cdn-uploads/ArticulationPoints1.png)
 
-![Articulation Points](https://www.geeksforgeeks.org/wp-content/uploads/ArticulationPoints21.png)
+![Articulation Points](https://media.geeksforgeeks.org/wp-content/cdn-uploads/ArticulationPoints21.png)
 
 ## References
 

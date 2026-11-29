@@ -37,7 +37,7 @@ vertex `H-D-G-H` (red)
 
 ### Cycle in undirected graph
 
-![Undirected Cycle](https://www.geeksforgeeks.org/wp-content/uploads/cycleGraph.png)
+![Undirected Cycle](https://media.geeksforgeeks.org/wp-content/cdn-uploads/cycleGraph.png)
 
 ### Cycle in directed graph
 
