@@ -9,7 +9,11 @@ export default function pascalTriangle(lineNumber) {
 
   for (let numIndex = 1; numIndex < currentLineSize; numIndex += 1) {
     // See explanation of this formula in README.
-    currentLine[numIndex] = (currentLine[numIndex - 1] * (lineNumber - numIndex + 1)) / numIndex;
+    const previousCoefficient = currentLine[numIndex - 1];
+    const coefficientMultiplier = lineNumber - numIndex + 1;
+    const nextCoefficient = (previousCoefficient * coefficientMultiplier) / numIndex;
+
+    currentLine[numIndex] = nextCoefficient;
   }
 
   return currentLine;
