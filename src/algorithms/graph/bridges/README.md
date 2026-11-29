@@ -13,11 +13,11 @@ A graph with 16 vertices and 6 bridges (highlighted in red)
 
 An undirected connected graph with no cut edges
 
-![Bridges in graph](https://www.geeksforgeeks.org/wp-content/uploads/Bridge1.png)
+![Bridges in graph](https://media.geeksforgeeks.org/wp-content/cdn-uploads/Bridge1.png)
 
-![Bridges in graph](https://www.geeksforgeeks.org/wp-content/uploads/Bridge2.png)
+![Bridges in graph](https://media.geeksforgeeks.org/wp-content/cdn-uploads/Bridge2.png)
 
-![Bridges in graph](https://www.geeksforgeeks.org/wp-content/uploads/Bridge3.png)
+![Bridges in graph](https://media.geeksforgeeks.org/wp-content/cdn-uploads/Bridge3.png)
 
 ## References
 
