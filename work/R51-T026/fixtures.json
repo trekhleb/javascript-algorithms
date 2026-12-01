@@ -1,0 +1,15 @@
+{
+  "task": "R51-T026",
+  "function": "pascalTriangle",
+  "precondition": "lineNumber is a nonnegative integer representing a zero-based row number",
+  "cases": [
+    {
+      "input": 0,
+      "expected": [1]
+    },
+    {
+      "input": 5,
+      "expected": [1, 5, 10, 10, 5, 1]
+    }
+  ]
+}

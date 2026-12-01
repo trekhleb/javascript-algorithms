@@ -1,8 +1,11 @@
 import pascalTriangle from '../pascalTriangle';
 
 describe('pascalTriangle', () => {
-  it('should calculate Pascal Triangle coefficients for specific line number', () => {
+  it('should return the smallest valid line', () => {
     expect(pascalTriangle(0)).toEqual([1]);
+  });
+
+  it('should calculate coefficients for ordinary line numbers', () => {
     expect(pascalTriangle(1)).toEqual([1, 1]);
     expect(pascalTriangle(2)).toEqual([1, 2, 1]);
     expect(pascalTriangle(3)).toEqual([1, 3, 3, 1]);
