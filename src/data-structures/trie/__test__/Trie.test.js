@@ -62,6 +62,23 @@ describe('Trie', () => {
     expect(trie.doesWordExist('cart')).toBe(false);
   });
 
+  it('should delete words containing non-BMP characters from trie', () => {
+    const trie = new Trie();
+
+    trie.addWord('😀');
+    trie.addWord('a😀b');
+    expect(trie.doesWordExist('😀')).toBe(true);
+    expect(trie.doesWordExist('a😀b')).toBe(true);
+
+    trie.deleteWord('😀');
+    expect(trie.doesWordExist('😀')).toBe(false);
+    expect(trie.doesWordExist('a😀b')).toBe(true);
+
+    trie.deleteWord('a😀b');
+    expect(trie.doesWordExist('a😀b')).toBe(false);
+    expect(trie.head.toString()).toBe('*');
+  });
+
   it('should suggests next characters', () => {
     const trie = new Trie();
 
