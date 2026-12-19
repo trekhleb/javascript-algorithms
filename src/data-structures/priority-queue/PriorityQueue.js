@@ -16,6 +16,11 @@ export default class PriorityQueue extends MinHeap {
     this.insertionOrder = new Map();
     this.nextInsertionOrder = 0;
 
+    // Setup item counts map. The same item can be added more than once, and it
+    // stays in the heap as separate copies, so a priority and an insertion
+    // order record must be kept until the last copy leaves the queue.
+    this.itemCounts = new Map();
+
     // Use custom comparator for heap elements that will take element priority
     // instead of element value into account.
     this.compare = new Comparator(this.comparePriority.bind(this));
@@ -28,9 +33,12 @@ export default class PriorityQueue extends MinHeap {
    * @return {PriorityQueue}
    */
   add(item, priority = 0) {
-    this.insertionOrder.set(item, this.nextInsertionOrder);
-    this.nextInsertionOrder += 1;
+    if (!this.itemCounts.has(item)) {
+      this.insertionOrder.set(item, this.nextInsertionOrder);
+      this.nextInsertionOrder += 1;
+    }
 
+    this.itemCounts.set(item, (this.itemCounts.get(item) || 0) + 1);
     this.priorities.set(item, priority);
     super.add(item);
     return this;
@@ -47,8 +55,7 @@ export default class PriorityQueue extends MinHeap {
       return item;
     }
 
-    this.priorities.delete(item);
-    this.insertionOrder.delete(item);
+    this.releaseItem(item);
 
     return item;
   }
@@ -61,9 +68,26 @@ export default class PriorityQueue extends MinHeap {
    */
   remove(item, customFindingComparator) {
     super.remove(item, customFindingComparator);
+    this.releaseItem(item);
+    return this;
+  }
+
+  /**
+   * Drop one copy of the item from the bookkeeping maps. The priority and the
+   * insertion order are removed only when the last copy is gone.
+   * @param {*} item
+   */
+  releaseItem(item) {
+    const copiesLeft = (this.itemCounts.get(item) || 0) - 1;
+
+    if (copiesLeft > 0) {
+      this.itemCounts.set(item, copiesLeft);
+      return;
+    }
+
+    this.itemCounts.delete(item);
     this.priorities.delete(item);
     this.insertionOrder.delete(item);
-    return this;
   }
 
   /**

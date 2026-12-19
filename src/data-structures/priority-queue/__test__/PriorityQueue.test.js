@@ -81,6 +81,52 @@ describe('PriorityQueue', () => {
     expect(priorityQueue.poll()).toBe('a');
   });
 
+  it('should keep the priority of the remaining copy of an item that was added twice', () => {
+    const priorityQueue = new PriorityQueue();
+
+    priorityQueue.add('a', 1);
+    priorityQueue.add('a', 1);
+    priorityQueue.add('b', 2);
+
+    expect(priorityQueue.poll()).toBe('a');
+
+    priorityQueue.add('c', 1);
+
+    expect(priorityQueue.poll()).toBe('a');
+    expect(priorityQueue.poll()).toBe('c');
+    expect(priorityQueue.poll()).toBe('b');
+    expect(priorityQueue.poll()).toBe(null);
+  });
+
+  it('should forget an item only after its last copy is polled', () => {
+    const priorityQueue = new PriorityQueue();
+
+    priorityQueue.add('a', 1);
+    priorityQueue.add('a', 1);
+
+    priorityQueue.poll();
+
+    expect(priorityQueue.itemCounts.get('a')).toBe(1);
+    expect(priorityQueue.priorities.get('a')).toBe(1);
+    expect(priorityQueue.insertionOrder.has('a')).toBe(true);
+
+    priorityQueue.poll();
+
+    expect(priorityQueue.itemCounts.size).toBe(0);
+    expect(priorityQueue.priorities.size).toBe(0);
+    expect(priorityQueue.insertionOrder.size).toBe(0);
+  });
+
+  it('should ignore removal of an item that is not in the queue', () => {
+    const priorityQueue = new PriorityQueue();
+
+    priorityQueue.add('a');
+    priorityQueue.remove('b');
+
+    expect(priorityQueue.poll()).toBe('a');
+    expect(priorityQueue.itemCounts.size).toBe(0);
+  });
+
   it('should not keep priorities and insertion order of polled items', () => {
     const priorityQueue = new PriorityQueue();
 
