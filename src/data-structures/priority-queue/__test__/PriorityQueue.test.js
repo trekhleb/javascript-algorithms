@@ -117,6 +117,24 @@ describe('PriorityQueue', () => {
     expect(priorityQueue.insertionOrder.size).toBe(0);
   });
 
+  it('should drop all copies of an item that is removed', () => {
+    const priorityQueue = new PriorityQueue();
+
+    priorityQueue.add('a');
+    priorityQueue.add('a');
+    priorityQueue.add('b');
+
+    priorityQueue.remove('a');
+    priorityQueue.add('a');
+
+    expect(priorityQueue.poll()).toBe('b');
+    expect(priorityQueue.poll()).toBe('a');
+    expect(priorityQueue.isEmpty()).toBe(true);
+    expect(priorityQueue.itemCounts.size).toBe(0);
+    expect(priorityQueue.priorities.size).toBe(0);
+    expect(priorityQueue.insertionOrder.size).toBe(0);
+  });
+
   it('should ignore removal of an item that is not in the queue', () => {
     const priorityQueue = new PriorityQueue();
 

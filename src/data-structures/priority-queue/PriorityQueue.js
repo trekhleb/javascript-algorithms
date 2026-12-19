@@ -67,8 +67,18 @@ export default class PriorityQueue extends MinHeap {
    * @return {PriorityQueue}
    */
   remove(item, customFindingComparator) {
+    const comparator = customFindingComparator || this.compare;
+
+    // Heap.remove drops every copy of the item, so the bookkeeping has to drop
+    // the same number of copies.
+    const numberOfCopies = this.find(item, comparator).length;
+
     super.remove(item, customFindingComparator);
-    this.releaseItem(item);
+
+    for (let iteration = 0; iteration < numberOfCopies; iteration += 1) {
+      this.releaseItem(item);
+    }
+
     return this;
   }
 
@@ -78,7 +88,7 @@ export default class PriorityQueue extends MinHeap {
    * @param {*} item
    */
   releaseItem(item) {
-    const copiesLeft = (this.itemCounts.get(item) || 0) - 1;
+    const copiesLeft = this.itemCounts.get(item) - 1;
 
     if (copiesLeft > 0) {
       this.itemCounts.set(item, copiesLeft);
