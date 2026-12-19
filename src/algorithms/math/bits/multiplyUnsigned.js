@@ -36,7 +36,7 @@ export default function multiplyUnsigned(number1, number2) {
     }
 
     bitIndex += 1;
-    multiplier >>= 1;
+    multiplier >>>= 1;
   }
 
   return result;
