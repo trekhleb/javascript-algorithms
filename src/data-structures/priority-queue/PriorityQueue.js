@@ -11,6 +11,11 @@ export default class PriorityQueue extends MinHeap {
     // Setup priorities map.
     this.priorities = new Map();
 
+    // Setup insertion order map so items with equal priorities are polled in
+    // the order they were added (FIFO), instead of in heap layout order.
+    this.insertionOrder = new Map();
+    this.nextInsertionOrder = 0;
+
     // Use custom comparator for heap elements that will take element priority
     // instead of element value into account.
     this.compare = new Comparator(this.comparePriority.bind(this));
@@ -23,9 +28,29 @@ export default class PriorityQueue extends MinHeap {
    * @return {PriorityQueue}
    */
   add(item, priority = 0) {
+    this.insertionOrder.set(item, this.nextInsertionOrder);
+    this.nextInsertionOrder += 1;
+
     this.priorities.set(item, priority);
     super.add(item);
     return this;
+  }
+
+  /**
+   * Poll item with the highest priority from the queue.
+   * @return {*}
+   */
+  poll() {
+    const item = super.poll();
+
+    if (item === null) {
+      return item;
+    }
+
+    this.priorities.delete(item);
+    this.insertionOrder.delete(item);
+
+    return item;
   }
 
   /**
@@ -37,6 +62,7 @@ export default class PriorityQueue extends MinHeap {
   remove(item, customFindingComparator) {
     super.remove(item, customFindingComparator);
     this.priorities.delete(item);
+    this.insertionOrder.delete(item);
     return this;
   }
 
@@ -72,15 +98,28 @@ export default class PriorityQueue extends MinHeap {
 
   /**
    * Compares priorities of two items.
+   * Items with the same priority are ordered by their insertion order so that
+   * a queue drains in FIFO order among equal priorities.
    * @param {*} a
    * @param {*} b
    * @return {number}
    */
   comparePriority(a, b) {
-    if (this.priorities.get(a) === this.priorities.get(b)) {
-      return 0;
+    const priorityA = this.priorities.get(a);
+    const priorityB = this.priorities.get(b);
+
+    if (priorityA === priorityB) {
+      const orderA = this.insertionOrder.has(a) ? this.insertionOrder.get(a) : 0;
+      const orderB = this.insertionOrder.has(b) ? this.insertionOrder.get(b) : 0;
+
+      if (orderA === orderB) {
+        return 0;
+      }
+
+      return orderA < orderB ? -1 : 1;
     }
-    return this.priorities.get(a) < this.priorities.get(b) ? -1 : 1;
+
+    return priorityA < priorityB ? -1 : 1;
   }
 
   /**
