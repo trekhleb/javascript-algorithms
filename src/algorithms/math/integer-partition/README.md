@@ -28,6 +28,22 @@ are conjugate partitions.
 
 ![Integer Partition](https://upload.wikimedia.org/wikipedia/commons/d/d8/Ferrer_partitioning_diagrams.svg)
 
+## Counting partitions with one row
+
+The [matrix implementation](integerPartition.js) keeps a row for each
+allowed maximum summand. The [one-row implementation](integerPartitionOptimized.js)
+updates the counts in place. Both take `O(n²)` time, and the latter reduces
+the space needed from `O(n²)` to `O(n)`.
+
+For each summand `s`, visit totals `t` from `s` up to `n` and add
+`ways[t - s]` to `ways[t]`. The old count covers partitions without `s`.
+The added count covers those with at least one `s`, since removing one
+copy leaves a partition of `t - s`.
+
+For example, when processing `s = 2`, the update for `t = 2` already
+includes the partition `2`. The update for `t = 4` can then use it to
+count `2 + 2`. Processing summands in order counts each partition once.
+
 ## References
 
 - [Wikipedia](https://en.wikipedia.org/wiki/Partition_(number_theory))
