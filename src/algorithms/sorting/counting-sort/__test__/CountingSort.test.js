@@ -22,6 +22,16 @@ describe('CountingSort', () => {
     SortTester.testNegativeNumbersSort(CountingSort);
   });
 
+  it('should only allocate buckets for the input range far from zero', () => {
+    const sorter = new CountingSort();
+    // Including zero in either range would exceed the maximum array length.
+    const offset = 2 ** 32;
+    expect(sorter.sort([offset + 1, offset, offset + 1])).toEqual([
+      offset, offset + 1, offset + 1,
+    ]);
+    expect(sorter.sort([-offset, -offset - 1])).toEqual([-offset - 1, -offset]);
+  });
+
   it('should allow to use specify max/min integer value in array to make sorting faster', () => {
     const visitingCallback = jest.fn();
     const sorter = new CountingSort({ visitingCallback });
