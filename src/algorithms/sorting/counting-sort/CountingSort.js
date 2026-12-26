@@ -7,9 +7,14 @@ export default class CountingSort extends Sort {
    * @param {number} [biggestElement]
    */
   sort(originalArray, smallestElement = undefined, biggestElement = undefined) {
-    // Init biggest and smallest elements in array in order to build number bucket array later.
-    let detectedSmallestElement = smallestElement || 0;
-    let detectedBiggestElement = biggestElement || 0;
+    if (originalArray.length === 0) {
+      return [];
+    }
+
+    // Start with an input value so the bucket range need not include zero.
+    const [firstElement] = originalArray;
+    let detectedSmallestElement = smallestElement === undefined ? firstElement : smallestElement;
+    let detectedBiggestElement = biggestElement === undefined ? firstElement : biggestElement;
 
     if (smallestElement === undefined || biggestElement === undefined) {
       originalArray.forEach((element) => {
