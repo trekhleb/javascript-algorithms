@@ -82,10 +82,11 @@ This looks easy for such small matrix as ours (it is only `3x3`). But here you
 may find basic concepts that may be applied to calculate all those numbers for
 bigger matrices (let’s say a `9x7` matrix for `Saturday → Sunday` transformation).
 
-According to the formula you only need three adjacent cells `(i-1:j)`, `(i-1:j-1)`, and `(i:j-1)` to
-calculate the number for current cell `(i:j)`. All we need to do is to find the 
-minimum of those three cells and then add `1` in case if we have different 
-letters in `i`'s row and `j`'s column.
+To fill cell `(i:j)`, first add the cost of each edit to its neighboring cell.
+Add `1` to the left cell for deletion and `1` to the cell above for insertion.
+Add `0` to the upper-left diagonal cell if the characters match, or `1` if they differ.
+Take the minimum of these three sums. For example, `AA → A` still costs `1`
+for a deletion even though the final characters match.
 
 You may clearly see the recursive nature of the problem.
 
