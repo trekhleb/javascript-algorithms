@@ -110,7 +110,7 @@ The popular Rabin–Karp pattern matching algorithm is based on this property
 
 ## References
 
-- [Where to Use Polynomial String Hashing](https://www.mii.lt/olympiads_in_informatics/pdf/INFOL119.pdf)
+- [Where to Use Polynomial String Hashing](https://ioinformatics.org/journal/INFOL119.pdf)
 - [Hashing on uTexas](https://www.cs.utexas.edu/~mitra/csSpring2017/cs313/lectures/hash.html)
 - [Hash Function on Wikipedia](https://en.wikipedia.org/wiki/Hash_function)
 - [Rolling Hash on Wikipedia](https://en.wikipedia.org/wiki/Rolling_hash)
