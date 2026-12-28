@@ -332,7 +332,7 @@ Below is the list of some of the most used Big O notations and their performance
 | **O(N)**       | Linear      | 10                           | 100                           | 1000                            |
 | **O(N log N)** | n log(n)    | 30                           | 600                           | 9000                            |
 | **O(N^2)**     | Quadratic   | 100                          | 10000                         | 1000000                         |
-| **O(2^N)**     | Exponential | 1024                         | 1.26e+29                      | 1.07e+301                       |
+| **O(2^N)**     | Exponential | 1024                         | 1.27e+30                      | 1.07e+301                       |
 | **O(N!)**      | Factorial   | 3628800                      | 9.3e+157                      | 4.02e+2567                      |
 
 ### Data Structure Operations Complexity
