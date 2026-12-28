@@ -161,7 +161,7 @@ _Чытаць на іншых мовах:_
   * `A` [Эйлераў шлях і Эйлераў цыкл](src/algorithms/graph/eulerian-path) — алгарытм Флёры: прайсці па кожным рабры роўна адзін раз
   * `A` [Гамільтанаў цыкл](src/algorithms/graph/hamiltonian-cycle) — наведаць кожную вяршыню роўна адзін раз
   * `A` [Кампаненты моцнай звязнасці](src/algorithms/graph/strongly-connected-components) — алгарытм Касараджу
-  * `A` [Задача камівояжора](src/algorithms/graph/travelling-salesman) — найкарацейшы магчымы маршрут, які праходзіць праз кожны горад і вяртаецца ў зыходны горад
+  * `A` [Задача каміваяжора](src/algorithms/graph/travelling-salesman) — найкарацейшы магчымы маршрут, які праходзіць праз кожны горад і вяртаецца ў зыходны горад
 * **Крыптаграфія**
   * `B` [Паліномны хэш](src/algorithms/cryptography/polynomial-hash) — слізгальная (rolling) хэш-функцыя на аснове мнагачлена
   * `B` [Шыфр «чыгуначная загарадзь»](src/algorithms/cryptography/rail-fence-cipher) — алгарытм перастановачнага шыфра для шыфравання паведамленняў
@@ -200,7 +200,7 @@ _Чытаць на іншых мовах:_
   * `B` [Дажджавыя тэрасы](src/algorithms/uncategorized/rain-terraces) — задача пра збор дажджавой вады
   * `B` [Рэкурсіўная лесвіца](src/algorithms/uncategorized/recursive-staircase) — падлік колькасці спосабаў дабрацца да верху
   * `A` [Падмасіў з найбольшай сумай](src/algorithms/sets/maximum-subarray)
-  * `A` [Задача камівояжора](src/algorithms/graph/travelling-salesman) — найкарацейшы магчымы маршрут, які праходзіць праз кожны горад і вяртаецца ў зыходны горад
+  * `A` [Задача каміваяжора](src/algorithms/graph/travelling-salesman) — найкарацейшы магчымы маршрут, які праходзіць праз кожны горад і вяртаецца ў зыходны горад
   * `A` [Дыскрэтнае пераўтварэнне Фур'е](src/algorithms/math/fourier-transform) — раскладанне функцыі часу (сігналу) на частоты, з якіх яна складаецца
 * **Прагныя алгарытмы** — выбіраць найлепшы варыянт у бягучы момант, не зважаючы на будучыню
   * `B` [Гульня ў скачкі](src/algorithms/uncategorized/jump-game)
