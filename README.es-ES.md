@@ -268,7 +268,7 @@ frente a diferentes tamaños de los datos de entrada.
 | **O(N)**          | 10                         | 100                         | 1000                         |
 | **O(N log N)**    | 30                         | 600                         | 9000                         |
 | **O(N^2)**        | 100                        | 10000                       | 1000000                      |
-| **O(2^N)**        | 1024                       | 1.26e+29                    | 1.07e+301                    |
+| **O(2^N)**        | 1024                       | 1.27e+30                    | 1.07e+301                    |
 | **O(N!)**         | 3628800                    | 9.3e+157                    | 4.02e+2567                   |
 
 ### Complejidad de las operaciones de estructuras de datos

@@ -311,7 +311,7 @@ Quyida eng ko'p qo'llaniladigan Big O notatsiyalarining ro'yxati va ularning kir
 | **O(N)**        | Chiziqli     | 10                                 | 100                                 | 1000                                 |
 | **O(N log N)**  | n log(n)     | 30                                 | 600                                 | 9000                                 |
 | **O(N^2)**      | Kvadrat      | 100                                | 10000                               | 1000000                              |
-| **O(2^N)**      | Eksponensial | 1024                               | 1.26e+29                            | 1.07e+301                            |
+| **O(2^N)**      | Eksponensial | 1024                               | 1.27e+30                            | 1.07e+301                            |
 | **O(N!)**       | Faktorial    | 3628800                            | 9.3e+157                            | 4.02e+2567                           |
 
 ### Ma'lumotlar tuzilmalarining operatsiyalari murakkabligi
