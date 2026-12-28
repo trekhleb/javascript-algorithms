@@ -112,10 +112,17 @@ export default class HashTable {
    * @return {*[]}
    */
   getValues() {
-    return this.buckets.reduce((values, bucket) => {
-      const bucketValues = bucket.toArray()
-        .map((linkedListNode) => linkedListNode.value.value);
-      return values.concat(bucketValues);
-    }, []);
+    const values = [];
+
+    // Visit each bucket in order without copying the values from earlier buckets.
+    this.buckets.forEach((bucket) => {
+      let node = bucket.head;
+      while (node) {
+        values.push(node.value.value);
+        node = node.next;
+      }
+    });
+
+    return values;
   }
 }
