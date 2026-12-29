@@ -1,9 +1,13 @@
 /**
- * @param {string} a
- * @param {string} b
+ * @param {string} string1
+ * @param {string} string2
  * @return {number}
  */
-export default function levenshteinDistance(a, b) {
+export default function levenshteinDistance(string1, string2) {
+  // Use one matrix row or column per Unicode code point, even for surrogate pairs.
+  const a = [...string1];
+  const b = [...string2];
+
   // Create empty edit distance matrix for all possible modifications of
   // substrings of a to substrings of b.
   const distanceMatrix = Array(b.length + 1).fill(null).map(() => Array(a.length + 1).fill(null));

@@ -1,6 +1,13 @@
 import levenshteinDistance from '../levenshteinDistance';
 
 describe('levenshteinDistance', () => {
+  it('should count each supplementary Unicode character as one edit', () => {
+    expect(levenshteinDistance('🐱', '')).toBe(1);
+    expect(levenshteinDistance('ab', 'a🐱b')).toBe(1);
+    expect(levenshteinDistance('a🐱b', 'a𐌵b')).toBe(1);
+    expect(levenshteinDistance('🐱a', '🐱b')).toBe(1);
+  });
+
   it('should calculate edit distance between two strings', () => {
     expect(levenshteinDistance('', '')).toBe(0);
     expect(levenshteinDistance('a', '')).toBe(1);
