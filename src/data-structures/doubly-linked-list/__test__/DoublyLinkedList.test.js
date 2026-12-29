@@ -229,6 +229,21 @@ describe('DoublyLinkedList', () => {
     expect(linkedList.find({ value: 2, customValue: 'test5' })).toBeNull();
   });
 
+  it('should keep empty and single-node lists intact when reversed', () => {
+    const linkedList = new DoublyLinkedList();
+    expect(linkedList.reverse()).toBe(linkedList);
+    expect(linkedList.head).toBeNull();
+    expect(linkedList.tail).toBeNull();
+
+    linkedList.append(1);
+    const node = linkedList.head;
+    expect(linkedList.reverse()).toBe(linkedList);
+    expect(linkedList.head).toBe(node);
+    expect(linkedList.tail).toBe(node);
+    expect(node.next).toBeNull();
+    expect(node.previous).toBeNull();
+  });
+
   it('should reverse linked list', () => {
     const linkedList = new DoublyLinkedList();
 
