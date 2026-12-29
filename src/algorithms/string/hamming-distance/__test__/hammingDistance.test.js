@@ -7,6 +7,13 @@ describe('hammingDistance', () => {
     };
 
     expect(compareStringsOfDifferentLength).toThrow();
+    expect(() => hammingDistance('🐱', 'ab')).toThrow('Strings must be of the same length');
+  });
+
+  it('should compare Unicode code points at corresponding positions', () => {
+    expect(hammingDistance('a🐱b', 'axb')).toBe(1);
+    expect(hammingDistance('🐱', '🦊')).toBe(1);
+    expect(hammingDistance('🐱a', 'a🐱')).toBe(2);
   });
 
   it('should calculate difference between two strings', () => {
