@@ -238,12 +238,10 @@ export default class DoublyLinkedList {
   reverse() {
     let currNode = this.head;
     let prevNode = null;
-    let nextNode = null;
 
     while (currNode) {
-      // Store next node.
-      nextNode = currNode.next;
-      prevNode = currNode.previous;
+      // Save the next node before reversing the links.
+      const nextNode = currNode.next;
 
       // Change next node of the current node so it would link to previous node.
       currNode.next = prevNode;
