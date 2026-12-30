@@ -28,10 +28,21 @@ export const shape = (m) => {
  * @throws {Error}
  */
 const validateType = (m) => {
+  const dimensions = shape(m);
+  const matchesShape = (value, depth) => {
+    if (depth === dimensions.length) {
+      return !Array.isArray(value);
+    }
+    return Array.isArray(value)
+      && value.length === dimensions[depth]
+      && value.every((child) => matchesShape(child, depth + 1));
+  };
+
   if (
     !m
     || !Array.isArray(m)
     || !Array.isArray(m[0])
+    || !matchesShape(m, 0)
   ) {
     throw new Error('Invalid matrix format');
   }

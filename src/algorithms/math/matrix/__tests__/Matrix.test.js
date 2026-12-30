@@ -16,6 +16,13 @@ describe('Matrix', () => {
     ).toThrow('Matrices have incompatible shape for multiplication');
   });
 
+  it('should reject ragged matrices before doing arithmetic', () => {
+    expect(() => mtrx.add([[1, 2], [3, 4]], [[5, 6], [7]])).toThrow('Invalid matrix format');
+    expect(() => mtrx.t([[1], [2, 3]])).toThrow('Invalid matrix format');
+    expect(() => mtrx.dot([[1, 2], [3]], [[1], [2]])).toThrow('Invalid matrix format');
+    expect(() => mtrx.add([[[1]], [[2]]], [[[3]], [[4, 5]]])).toThrow('Invalid matrix format');
+  });
+
   it('should calculate matrices dimensions', () => {
     expect(mtrx.shape([])).toEqual([0]);
 
