@@ -58,5 +58,12 @@ export default function kruskal(graph) {
     }
   }
 
+  // Vertices with no selected edge form single-vertex trees in the forest.
+  graph.getAllVertices().forEach((vertex) => {
+    if (!minimumSpanningTree.getVertexByKey(vertex.getKey())) {
+      minimumSpanningTree.addVertex(vertex);
+    }
+  });
+
   return minimumSpanningTree;
 }
