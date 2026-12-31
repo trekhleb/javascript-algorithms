@@ -4,6 +4,32 @@ import Graph from '../../../../data-structures/graph/Graph';
 import kruskal from '../kruskal';
 
 describe('kruskal', () => {
+  it('should keep the only vertex of a graph with no edges', () => {
+    const vertex = new GraphVertex('A');
+    const graph = new Graph();
+    graph.addVertex(vertex);
+
+    const tree = kruskal(graph);
+
+    expect(tree.getAllVertices()).toEqual([vertex]);
+    expect(tree.getAllEdges()).toEqual([]);
+    expect(tree.getWeight()).toBe(0);
+  });
+
+  it('should keep isolated vertices alongside connected components', () => {
+    const graph = new Graph();
+    const isolated = new GraphVertex('C');
+    graph.addVertex(isolated);
+    graph.addEdge(new GraphEdge(new GraphVertex('A'), new GraphVertex('B'), 3));
+
+    const forest = kruskal(graph);
+
+    expect(forest.getVertexByKey('C')).toBe(isolated);
+    expect(forest.getAllVertices()).toHaveLength(3);
+    expect(forest.getAllEdges()).toHaveLength(1);
+    expect(forest.getWeight()).toBe(3);
+  });
+
   it('should fire an error for directed graph', () => {
     function applyPrimToDirectedGraph() {
       const graph = new Graph(true);
