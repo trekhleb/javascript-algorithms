@@ -8,10 +8,16 @@ export default function isPalindrome(string) {
   let right = string.length - 1;
 
   while (left < right) {
-    if (string[left] !== string[right]) {
+    // Move to the start of the rightmost code point if it spans a surrogate pair.
+    if (string.codePointAt(right - 1) > 0xffff) {
+      right -= 1;
+    }
+
+    const leftCodePoint = string.codePointAt(left);
+    if (leftCodePoint !== string.codePointAt(right)) {
       return false;
     }
-    left += 1;
+    left += leftCodePoint > 0xffff ? 2 : 1;
     right -= 1;
   }
 
