@@ -15,6 +15,21 @@ describe('weightedRandom', () => {
     expect(getWeightedRandomWithInvalidInputs).toThrow('Items must not be empty');
   });
 
+  it('should skip zero weights at the start and at exact boundaries', () => {
+    const random = jest.spyOn(Math, 'random');
+    try {
+      random.mockReturnValueOnce(0).mockReturnValueOnce(0.5);
+      expect(weightedRandom(['a', 'b'], [0, 1])).toEqual({ index: 1, item: 'b' });
+      expect(weightedRandom(['a', 'b', 'c'], [1, 0, 1])).toEqual({ index: 2, item: 'c' });
+    } finally {
+      random.mockRestore();
+    }
+  });
+
+  it('should reject a distribution with no positive weight', () => {
+    expect(() => weightedRandom(['a', 'b'], [0, 0])).toThrow('Total weight must be positive');
+  });
+
   it('should correctly do random selection based on wights in straightforward cases', () => {
     expect(weightedRandom(['a', 'b', 'c'], [1, 0, 0])).toEqual({ index: 0, item: 'a' });
     expect(weightedRandom(['a', 'b', 'c'], [0, 1, 0])).toEqual({ index: 1, item: 'b' });

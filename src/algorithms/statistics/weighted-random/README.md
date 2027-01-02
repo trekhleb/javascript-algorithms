@@ -64,8 +64,8 @@ However, as you may see, this approach may require a lot of memory, in case if w
 The **more efficient approach** would be to:
 
 1. Prepare the list of cumulative weights for each item (i.e. the `cumulativeWeights` list which will have the same number of elements as the original `weights` list). In our case it will look like this: `cumulativeWeights = [3, 3 + 7, 3 + 7 + 1] = [3, 10, 11]`
-2. Generate the random number `randomNumber` from `0` to the highest cumulative weight value. In our case the random number will be in a range of `[0..11]`. Let's say that we have `randomNumber = 8`.
-3. Go through the `cumulativeWeights` list from left to right and pick the first element which is higher or equal to the `randomNumber`. The index of such element we will use to pick the item from the `items` array.
+2. Generate the random number `randomNumber` from `0` to the highest cumulative weight value. In our case the random number will be in a range of `[0, 11)`. Let's say that we have `randomNumber = 8`.
+3. Go through the `cumulativeWeights` list from left to right and pick the first element which is strictly greater than `randomNumber`. The index of such element we will use to pick the item from the `items` array.
 
 The idea behind this approach is that the higher weights will "occupy" more numeric space. Therefore, there is a higher chance that the random number will fall into the "higher weight numeric bucket".
 
@@ -75,9 +75,9 @@ const cumulativeWeights = [3, 10, 11];
 
 // In a pseudo-representation we may think about the cumulativeWeights array like this.
 const pseudoCumulativeWeights = [
-  1, 2, 3,               // <-- [3] numbers
-  4, 5, 6, 7, 8, 9, 10,  // <-- [7] numbers
-  11,                    // <-- [1] number
+  0, 1, 2,               // <-- [3] numbers
+  3, 4, 5, 6, 7, 8, 9,   // <-- [7] numbers
+  10,                    // <-- [1] number
 ];
 ```
 
@@ -116,18 +116,21 @@ export default function weightedRandom(items, weights) {
     cumulativeWeights[i] = weights[i] + (cumulativeWeights[i - 1] || 0);
   }
 
-  // Getting the random number in a range of [0...sum(weights)]
+  // Getting the random number in a range of [0, sum(weights))
   // For example:
   // - weights = [1, 4, 3]
   // - maxCumulativeWeight = 8
-  // - range for the random number is [0...8]
+  // - range for the random number is [0, 8)
   const maxCumulativeWeight = cumulativeWeights[cumulativeWeights.length - 1];
+  if (maxCumulativeWeight <= 0) {
+    throw new Error('Total weight must be positive');
+  }
   const randomNumber = maxCumulativeWeight * Math.random();
 
   // Picking the random item based on its weight.
   // The items with higher weight will be picked more often.
   for (let itemIndex = 0; itemIndex < items.length; itemIndex += 1) {
-    if (cumulativeWeights[itemIndex] >= randomNumber) {
+    if (cumulativeWeights[itemIndex] > randomNumber) {
       return {
         item: items[itemIndex],
         index: itemIndex,
