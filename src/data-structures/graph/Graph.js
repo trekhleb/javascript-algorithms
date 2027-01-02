@@ -59,9 +59,7 @@ export default class Graph {
    * @returns {Graph}
    */
   addEdge(edge) {
-    // Try to find and end start vertices.
     let startVertex = this.getVertexByKey(edge.startVertex.getKey());
-    let endVertex = this.getVertexByKey(edge.endVertex.getKey());
 
     // Insert start vertex if it wasn't inserted.
     if (!startVertex) {
@@ -69,7 +67,8 @@ export default class Graph {
       startVertex = this.getVertexByKey(edge.startVertex.getKey());
     }
 
-    // Insert end vertex if it wasn't inserted.
+    // A self-loop's end vertex may have just been added as its start vertex.
+    let endVertex = this.getVertexByKey(edge.endVertex.getKey());
     if (!endVertex) {
       this.addVertex(edge.endVertex);
       endVertex = this.getVertexByKey(edge.endVertex.getKey());
