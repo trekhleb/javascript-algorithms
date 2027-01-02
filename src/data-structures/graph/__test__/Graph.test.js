@@ -74,6 +74,18 @@ describe('Graph', () => {
     expect(graphVertexB.getNeighbors().length).toBe(0);
   });
 
+  it.each([true, false])('should add a first self-loop (directed: %s)', (isDirected) => {
+    const graph = new Graph(isDirected);
+    const vertex = new GraphVertex('A');
+    const loop = new GraphEdge(vertex, vertex);
+
+    graph.addEdge(loop);
+
+    expect(graph.getAllVertices()).toEqual([vertex]);
+    expect(graph.getAllEdges()).toEqual([loop]);
+    expect(graph.findEdge(vertex, vertex)).toBe(loop);
+  });
+
   it('should find edge by vertices in undirected graph', () => {
     const graph = new Graph();
 
